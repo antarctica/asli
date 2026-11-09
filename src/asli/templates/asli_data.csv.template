@@ -11,7 +11,7 @@
 # summary: Amundsen Sea Low (ASL) Index derived from monthly ERA5 Reanalysis data.
 # The ASL (low pressure system) detection algorithm may be improved over time.
 # Therefore it is recommended that the version number below is noted when using these data.
-# authors: Dr J. Scott Hosking
+# authors: J. Scott Hosking, David Wyld, Thomas Zwagerman
 # institution: BAS (British Antarctic Survey).
 # creator_url: https://orcid.org/0000-0002-3646-3504
 # geospatial_lat_min: -80.0 (degree)
