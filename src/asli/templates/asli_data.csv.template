@@ -27,7 +27,7 @@
 # source: asli {{software_version}}
 # product_version: {{calculation_version}}
 # date_created: {{date_created}}
-# references: 10.24381/cds.adbb2d47
+# references: https://dx.doi.org/10.24381/cds.adbb2d47
 # [a]: Area-average sea level pressure over sector
 # [b]: Relative central pressure (actual_central_pressure 'minus' sector_pressure)
 # [c]: ERA5 (final data) or ERA5T (initial release data) from ECMWF
