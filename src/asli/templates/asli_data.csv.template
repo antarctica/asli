@@ -30,5 +30,6 @@
 # references: https://dx.doi.org/10.24381/cds.adbb2d47
 # [a]: Area-average sea level pressure over sector.
 # [b]: Relative central pressure (actual_central_pressure 'minus' sector_pressure).
-# [c]: ERA5 (final data) or ERA5T (initial release data) from ECMWF. Note: There is a known ERA5 issue which affects pressure values and ASL location for May - October 1996. For details please consult https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation#ERA5:datadocumentation-Knownissues number 30.
+# [c]: ERA5 (final data) or ERA5T (initial release data) from ECMWF.
+# : There is a known ERA5 issue which affects pressure values and ASL location for May - October 1996. For details please consult https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation#ERA5:datadocumentation-Knownissues number 30.
 time (mo),longitude (degree),latitude (degree),actual_central_pressure (hPa),sector_pressure (hPa) [a],relative_central_pressure (hPa) [b],data_source [c]
