@@ -1,17 +1,17 @@
 # id: asli_{{calculation_version}}_{{date_created}}
-# title: Amundsen Sea Low (ASL) Index
+# title: Amundsen Sea Low Index (ASLI): mean-sea level pressure minima location, actual central pressure and relative central pressure over the Amundsen Sea
 # keywords: ATMOSPHERIC PRESSURE
 #: SEA LEVEL PRESSURE
 #: SOUTHERN OCEAN
 #: POLAR
-#: Monthly - \u003c
+#: Monthly
 #: Annual
 #: Multi-Year
 #: CSV
 # summary: Amundsen Sea Low (ASL) Index derived from monthly ERA5 Reanalysis data.
 # The ASL (low pressure system) detection algorithm may be improved over time.
 # Therefore it is recommended that the version number below is noted when using these data.
-# authors: Dr J. Scott Hosking
+# authors: J. Scott Hosking, David Wyld, Thomas Zwagerman
 # institution: BAS (British Antarctic Survey).
 # creator_url: https://orcid.org/0000-0002-3646-3504
 # geospatial_lat_min: -80.0 (degree)
@@ -27,9 +27,9 @@
 # source: asli {{software_version}}
 # product_version: {{calculation_version}}
 # date_created: {{date_created}}
-# references: 10.24381/cds.adbb2d47
-# [a]: Area-average sea level pressure over sector
-# [b]: Relative central pressure (actual_central_pressure 'minus' sector_pressure)
-# [c]: ERA5 (final data) or ERA5T (initial release data) from ECMWF
-# [d]: There is a known ERA5 issue which affects pressure values and ASL location for May - October 1996. For details please consult https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation#ERA5:datadocumentation-Knownissues number 30.
-time (mo),longitude (degree),latitude (degree),actual_central_pressure (hPa),sector_pressure (hPa) [a],relative_central_pressure (hPa) [b],data_source [c] [d]
+# references: https://dx.doi.org/10.24381/cds.adbb2d47
+# [a]: Area-average sea level pressure over sector.
+# [b]: Relative central pressure (actual_central_pressure 'minus' sector_pressure).
+# [c]: ERA5 (final data) or ERA5T (initial release data) from ECMWF.
+# : There is a known ERA5 issue which affects pressure values and ASL location for May - October 1996. For details please consult https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation#ERA5:datadocumentation-Knownissues number 30.
+time (mo),longitude (degree),latitude (degree),actual_central_pressure (hPa),sector_pressure (hPa) [a],relative_central_pressure (hPa) [b],data_source [c]
