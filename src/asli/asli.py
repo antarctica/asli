@@ -12,6 +12,11 @@ import skimage
 from tqdm import tqdm
 import xarray as xr
 
+try:
+    import s3fs
+except ImportError:
+    s3fs = None
+
 from .params import ASL_REGION, CALCULATION_VERSION, SOFTWARE_VERSION, MASK_THRESHOLD
 from .utils import tqdm_joblib, configure_s3_bucket
 
@@ -285,10 +290,8 @@ class ASLICalculator:
         """
         # Check is the path is an s3 bucket
         if self.mask_filename.startswith("s3://"):
-            # Using utility function to set up s3 connection with the config file
-            # Passing s3 connection and specifying file bucket
-            import s3fs  # noqa
-            # import zarr #noqa
+            if s3fs is None:
+                raise ImportError("s3fs package required to read from s3")
 
             s3_lsm_bucket = s3fs.S3Map(
                 self.mask_filename,
@@ -299,6 +302,15 @@ class ASLICalculator:
             self.land_sea_mask = xr.open_zarr(
                 s3_lsm_bucket, consolidated=True
             ).lsm.squeeze()
+        elif self.mask_filename.startswith("gs://"):
+            self.land_sea_mask = (
+                xr.open_dataset(
+                    self.mask_filename, engine="zarr", storage_options={"token": "anon"}
+                )
+                .rename_vars(land_sea_mask="lsm")
+                .lsm.sel(time="2023-12-01T00:00:00")
+                .squeeze()
+            )
         else:
             self.land_sea_mask = xr.open_dataset(self.mask_filename).lsm.squeeze()
 
@@ -317,8 +329,8 @@ class ASLICalculator:
             return
 
         if self.msl_pattern.startswith("s3://"):
-            import s3fs  # noqa
-            # import zarr #noqa
+            if s3fs is None:
+                raise ImportError("s3fs package required to read from s3")
 
             s3_msl_bucket = s3fs.S3Map(
                 self.msl_pattern,
@@ -327,6 +339,14 @@ class ASLICalculator:
 
             # Using open_zarr to read in files, ie. we are expecting .zarr NOT .nc
             self.raw_msl_data = xr.open_zarr(s3_msl_bucket, consolidated=True).msl
+        elif self.msl_pattern.startswith("gs://"):
+            self.raw_msl_data = (
+                xr.open_dataset(
+                    self.msl_pattern, engine="zarr", storage_options={"token": "anon"}
+                )
+                .rename_vars(mean_sea_level_pressure="msl")
+                .msl
+            )
         else:
             self.raw_msl_data = xr.open_mfdataset(self.msl_pattern).msl
 
@@ -503,9 +523,10 @@ class ASLICalculator:
                 "time (mo)": "time",
                 "longitude (degree)": "longitude",
                 "latitude (degree)": "latitude",
-                "actual_central_pressure (hPA)": "ActCenPres",
-                "sector_pressure (hPA)": "SectPres",
-                "relative_central_pressure (hPA) [b]": "RelCenPres",
+                "actual_central_pressure (hPa)": "ActCenPres",
+                "sector_pressure (hPa) [a]": "SectPres",
+                "relative_central_pressure (hPa) [b]": "RelCenPres",
+                "data_source [c] [d]": "DataSource",
             },
             inplace=True,
         )

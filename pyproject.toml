@@ -49,6 +49,10 @@ s3 = [
     "s3fs",
     "zarr"
 ]
+google = [
+    "zarr",
+    "gcsfs",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
